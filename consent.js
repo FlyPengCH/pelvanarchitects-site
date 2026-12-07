@@ -1,7 +1,4 @@
-/* Pelvan · consent strip + Microsoft Clarity.
-   Clarity runs only after the visitor presses "Accept". Nothing is sent before that,
-   and nothing at all if they press "Decline". The choice can be changed from the
-   "Cookie preferences" link at the bottom of each page. */
+/* Pelvan · consent strip + Microsoft Clarity (runs only after "Accept"). */
 (() => {
   const ID = 'zpkanly1ob';
   const KEY = 'pelvan-consent';
@@ -50,16 +47,17 @@
   }, true);
 
   /* ---------- the strip ---------- */
+  const MS = 'https://www.microsoft.com/privacy/privacystatement';
   const T = {
     tr: {
-      text: 'Siteyi geliştirmek için, izin verirseniz Microsoft Clarity ile tıklama, kaydırma, cihaz ve ülke bilgisi toplanır. Reddederseniz hiçbir veri toplanmaz.',
+      text: 'Sitemizi ve projelerimizin sunumunu geliştirmek için Microsoft Clarity kullanıyoruz. İzin verirseniz bize çok yardımcı olur.',
       more: 'Ayrıntılar', ok: 'Kabul et', no: 'Reddet', pref: 'Çerez tercihleri',
-      detail: 'Veri sorumlusu Pelvan Yapı & Mimarlık’tır. Onay verdiğinizde Microsoft Clarity çerezleri sayfadaki tıklama, kaydırma ve gezinme hareketlerinizi, cihaz, tarayıcı ve ülke bilgisini kaydeder; form alanlarına yazılan bilgiler maskelenir. Veriler yalnızca sitenin ve sunumların geliştirilmesi amacıyla kullanılır, Microsoft’un yurt dışındaki sunucularında işlenir ve üçüncü kişilerle paylaşılmaz. Onayınızı istediğiniz zaman sayfanın altındaki “Çerez tercihleri” bağlantısından geri alabilir, KVKK kapsamındaki haklarınız için pelvanalihan@gmail.com adresine yazabilirsiniz.'
+      detail: 'Pelvan Yapı & Mimarlık olarak, sitemizin nasıl kullanıldığını anlamak ve projelerimizi daha iyi sunabilmek için Microsoft Clarity’den yararlanıyoruz. Clarity, davranış ölçümleri, ısı haritaları ve oturum tekrarları oluşturmak için birinci ve üçüncü taraf çerezler kullanır. Bu çerezler yalnızca onay verdiğinizde çalışır; reddetmeniz sitenin kullanımını hiçbir şekilde etkilemez. Microsoft’un verileri nasıl topladığı ve kullandığına ilişkin tüm ayrıntılar <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Gizlilik Bildirimi</a>’nde yer almaktadır. Tercihinizi dilediğiniz zaman sayfanın altındaki “Çerez tercihleri” bağlantısından değiştirebilirsiniz.'
     },
     en: {
-      text: 'To improve the site, with your permission Microsoft Clarity records clicks, scrolling, device and country. If you decline, nothing is collected.',
+      text: 'We use Microsoft Clarity to improve our site and the way we present our projects. Your permission would help us a great deal.',
       more: 'Details', ok: 'Accept', no: 'Decline', pref: 'Cookie preferences',
-      detail: 'The data controller is Pelvan Yapı & Mimarlık. With your consent, Microsoft Clarity cookies record your clicks, scrolling and navigation on the page, together with device, browser and country; anything typed into form fields is masked. The data is used only to improve the site and its presentations, is processed on Microsoft servers outside Turkey and is not shared with third parties. You can withdraw consent at any time from the “Cookie preferences” link at the foot of the page, and write to pelvanalihan@gmail.com about your rights.'
+      detail: 'At Pelvan Yapı & Mimarlık we use Microsoft Clarity to understand how our site is used and to present our projects better. Clarity uses first and third-party cookies to produce behavioural metrics, heatmaps and session replays. These cookies run only if you give your consent; declining does not affect your use of the site in any way. Full details of how Microsoft collects and uses data are in the <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Privacy Statement</a>. You can change your choice at any time from the “Cookie preferences” link at the foot of the page.'
     }
   };
   const css = `
@@ -71,6 +69,7 @@
 .pc p{margin:0}
 .pc .d{display:none;margin-top:10px;font-size:12.5px;color:rgba(233,225,210,.72)}
 .pc.open .d{display:block}
+.pc .d a{color:#e9e1d2;text-underline-offset:3px}
 .pc .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .pc button{min-height:42px;padding:0 22px;border-radius:999px;font:400 13px "Outfit",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
   border:1px solid rgba(233,225,210,.6);background:transparent;color:#e9e1d2;transition:background .3s,color .3s,border-color .3s}
@@ -92,7 +91,7 @@
     const t = en() ? T.en : T.tr;
     box.setAttribute('aria-label', t.pref);
     box.querySelector('.t').textContent = t.text;
-    box.querySelector('.d').textContent = t.detail;
+    box.querySelector('.d').innerHTML = t.detail;
     box.querySelector('.y').textContent = t.ok;
     box.querySelector('.n').textContent = t.no;
     box.querySelector('.m').textContent = t.more;
