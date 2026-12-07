@@ -67,6 +67,7 @@ addEventListener('error', e => {
   if (i && i.tagName === 'IMG' && i.dataset.wp && !i.dataset.fb) { i.dataset.fb = '1'; i.removeAttribute('srcset'); i.src = i.dataset.wp; }
 }, true);
 </script>
+<script src="consent.js" defer></script>
 </head>
 <body class="locked">
 <div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü">
@@ -216,6 +217,7 @@ document.getElementById('list').addEventListener('click', e => { const b = e.tar
 /* monograph view */
 const mono = document.getElementById('mono');
 function openP(slug, push = true) {
+  if (window.ptrack) ptrack('proje_acildi', { proje: slug });
   const list = shown(), i = list.findIndex(p => p.slug === slug);
   const all = i < 0 ? DATA : list, k = i < 0 ? DATA.findIndex(p => p.slug === slug) : i;
   if (k < 0) return;
@@ -246,7 +248,7 @@ document.getElementById('mGal').addEventListener('click', e => { const b = e.tar
 
 /* lightbox */
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
-function openLb(j) { const p = DATA[cur]; if (!p) return; lbI = (j + p.imgs.length) % p.imgs.length; const f = p.imgs[lbI][0], k = lbI; lbImg.removeAttribute('srcset'); lbImg.removeAttribute('data-fb'); lbImg.dataset.wp = f.startsWith('LOCAL:') ? '' : PM.wp(f, 2400); lbImg.src = IMG(f, 800); lb.classList.add('loading'); const big = new Image(); big.onload = () => { if (lbI === k) { lbImg.src = big.src; lb.classList.remove('loading'); } }; big.onerror = () => { if (lbI === k && lbImg.dataset.wp) { lbImg.src = lbImg.dataset.wp; } lb.classList.remove('loading'); }; big.src = IMG(f, 99999); lbImg.alt = name(p); lb.classList.add('open'); }
+function openLb(j) { const p = DATA[cur]; if (!p) return; if (window.ptrack) ptrack('tam_boyut_foto', { proje: p.slug }); lbI = (j + p.imgs.length) % p.imgs.length; const f = p.imgs[lbI][0], k = lbI; lbImg.removeAttribute('srcset'); lbImg.removeAttribute('data-fb'); lbImg.dataset.wp = f.startsWith('LOCAL:') ? '' : PM.wp(f, 2400); lbImg.src = IMG(f, 800); lb.classList.add('loading'); const big = new Image(); big.onload = () => { if (lbI === k) { lbImg.src = big.src; lb.classList.remove('loading'); } }; big.onerror = () => { if (lbI === k && lbImg.dataset.wp) { lbImg.src = lbImg.dataset.wp; } lb.classList.remove('loading'); }; big.src = IMG(f, 99999); lbImg.alt = name(p); lb.classList.add('open'); }
 document.getElementById('lbX').onclick = () => lb.classList.remove('open');
 document.getElementById('lbP').onclick = () => openLb(lbI - 1);
 document.getElementById('lbN').onclick = () => openLb(lbI + 1);

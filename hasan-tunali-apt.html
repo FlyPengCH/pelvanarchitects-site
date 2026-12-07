@@ -33,6 +33,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bronze);outline-off
 <style>.wrap{padding-left:max(5vw,20px)!important;padding-right:max(5vw,20px)!important}@media(max-width:600px){.nav{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(14,13,11,.85),rgba(14,13,11,0));padding:14px 18px}.nav nav{gap:14px;font-size:13px}.nav nav a.hide-s{display:inline}}</style>
 <link rel="icon" type="image/webp" href="media/2022/05/184331132_516888396151912_53543103898069556_n-480.webp">
 <link rel="apple-touch-icon" href="media/2022/05/184331132_516888396151912_53543103898069556_n-480.webp">
+<script src="consent.js" defer></script>
 </head>
 <body>
 
@@ -214,6 +215,7 @@ function load() {
   return ready;
 }
 async function go(what, arg) {
+  if (window.ptrack) ptrack(what === 'flat' ? 'daire_3b_turu' : what === 'full' ? '3b_tam_ekran' : '3b_model', arg ? { daire: arg } : {});
   if (what !== 'full') document.getElementById('model').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const ok = await load(); if (!ok || !app()) return;
   const a = app();
