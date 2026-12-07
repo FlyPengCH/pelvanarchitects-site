@@ -50,14 +50,14 @@
   const MS = 'https://www.microsoft.com/privacy/privacystatement';
   const T = {
     tr: {
-      text: 'Sitemizi ve projelerimizin sunumunu geliştirmek için Microsoft Clarity kullanıyoruz. İzin verirseniz bize çok yardımcı olur.',
-      more: 'Ayrıntılar', ok: 'Kabul et', no: 'Reddet', pref: 'Çerez tercihleri',
-      detail: 'Pelvan Yapı & Mimarlık olarak, sitemizin nasıl kullanıldığını anlamak ve projelerimizi daha iyi sunabilmek için Microsoft Clarity’den yararlanıyoruz. Clarity, davranış ölçümleri, ısı haritaları ve oturum tekrarları oluşturmak için birinci ve üçüncü taraf çerezler kullanır. Bu çerezler yalnızca onay verdiğinizde çalışır; reddetmeniz sitenin kullanımını hiçbir şekilde etkilemez. Microsoft’un verileri nasıl topladığı ve kullandığına ilişkin tüm ayrıntılar <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Gizlilik Bildirimi</a>’nde yer almaktadır. Tercihinizi dilediğiniz zaman sayfanın altındaki “Çerez tercihleri” bağlantısından değiştirebilirsiniz.'
+      text: 'Size daha iyi bir deneyim sunabilmek için çerezler kullanıyoruz.',
+      more: 'Çerez Politikası', ok: 'Kabul Et', no: 'Reddet', pref: 'Çerez tercihleri',
+      detail: 'Sitemizde Microsoft Clarity tarafından sağlanan analiz çerezleri kullanılmaktadır. Bu çerezler ve işlenen verilere ilişkin tüm bilgiler için <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Gizlilik Bildirimi</a>’ni inceleyebilirsiniz.'
     },
     en: {
-      text: 'We use Microsoft Clarity to improve our site and the way we present our projects. Your permission would help us a great deal.',
-      more: 'Details', ok: 'Accept', no: 'Decline', pref: 'Cookie preferences',
-      detail: 'At Pelvan Yapı & Mimarlık we use Microsoft Clarity to understand how our site is used and to present our projects better. Clarity uses first and third-party cookies to produce behavioural metrics, heatmaps and session replays. These cookies run only if you give your consent; declining does not affect your use of the site in any way. Full details of how Microsoft collects and uses data are in the <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Privacy Statement</a>. You can change your choice at any time from the “Cookie preferences” link at the foot of the page.'
+      text: 'We use cookies to give you a better experience.',
+      more: 'Cookie Policy', ok: 'Accept', no: 'Decline', pref: 'Cookie preferences',
+      detail: 'This site uses analytics cookies provided by Microsoft Clarity. For full information about these cookies and the data they process, please see the <a href="' + MS + '" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.'
     }
   };
   const css = `
