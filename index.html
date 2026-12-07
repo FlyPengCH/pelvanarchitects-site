@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelvan · Yapı &amp; Mimarlık</title>
+<meta name="description" content="Alihan Pelvan: mimarlık, inşaat ve uygulama projeleri. Satışta: Hasan Tunalı Apt., Halebak Sokak, Lüleburgaz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: slow, editorial, cinematic — an investment brochure crossed with a monograph.
+   IDEA: engraved light-lines — every render first appears as a line engraving, then resolves.
+   PICTURE: his own renders, full-bleed, engraved; birds crossing a parchment sky; a hatched site plan.
+   COLOUR+TYPE: night #0e0d0b, parchment #e9e1d2, bronze #a88a5c, brick #63261f only. Outfit, light caps.
+   LAYOUT: gate → hero → concept → quote → big words → numbers → why (birds) → interiors → flat m² → marquee → location → works → footer. */
+:root{--night:#0e0d0b;--paper:#e9e1d2;--bronze:#a88a5c;--brick:#63261f;--dim:rgba(233,225,210,.55);--serif:"Outfit",system-ui,sans-serif;--sans:"Outfit",system-ui,sans-serif;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--night);color:var(--paper);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit}img{display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:.95;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,20px)}
+.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;text-decoration:none;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--bronze);border-color:var(--bronze);color:var(--night)}
+.btn.solid{background:var(--bronze);border-color:var(--bronze);color:var(--night)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+/* engraved image: vertical light-lines whose width follows the render, then the real image fades in */
+.ht{position:relative;overflow:hidden;background:var(--night);isolation:isolate}
+.ht .hti{position:absolute;inset:0;filter:contrast(22);background:#000}
+.ht .hti img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.15) blur(1px)}
+.ht .hti::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#000 0,#fff 7px);mix-blend-mode:multiply}
+.ht .tint{position:absolute;inset:0;background:var(--paper);mix-blend-mode:multiply}
+.ht .lift{position:absolute;inset:0;background:var(--night);mix-blend-mode:screen}
+.ht .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;will-change:opacity}
+.ht.keep .real{display:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w>span{display:inline-block;will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ht .real{opacity:1}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>try{if(localStorage.getItem('pelvan-gate')==='1')document.documentElement.classList.add('seen')}catch(e){}</script>
+<style>html.seen .gate{display:none!important}html.seen body.locked{overflow:auto}</style>
+<style>
+/* no engraving: every photo is shown as itself */
+.ht .hti{filter:none!important;background:none}
+.ht .hti::after,.ht .tint,.ht .lift,.ht .real{display:none!important}
+.ht .hti img{filter:none}
+/* one shared treatment: soft and faded, true colour under the cursor */
+.ht .hti img,.inter img,.concept img,.fphoto img{filter:grayscale(.6) brightness(.85);transition:filter .6s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.ht:hover .hti img,.inter figure:hover img,.concept figure:hover img,.fphoto:hover img{filter:none}
+@media (hover:none){.ht .hti img,.inter img,.concept img,.fphoto img{filter:grayscale(.35) brightness(.92)}}
+/* hero dissolves into the page */
+.hero .hphoto{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 45%,rgba(0,0,0,.55) 72%,transparent 100%)}
+.hero .veil{background:radial-gradient(ellipse at center,rgba(14,13,11,.5),rgba(14,13,11,.1) 70%),linear-gradient(180deg,rgba(14,13,11,.55),rgba(14,13,11,0) 30%,rgba(14,13,11,0) 60%,var(--night) 100%)!important}
+</style>
+<style>
+.nav .mbtn{display:none!important}
+.mmenu{position:fixed;inset:0;z-index:95;background:var(--night);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 28px 40px;transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mmenu.open{transform:none;visibility:visible}
+.mmenu a{font:300 clamp(40px,12vw,56px)/1.15 var(--serif);text-transform:uppercase;text-decoration:none;color:var(--paper)}
+.mmenu a.sale{color:var(--bronze)}
+.mmenu .row{display:flex;gap:10px;margin-top:28px}
+.mmenu .x{position:absolute;top:18px;right:20px}
+@media(max-width:700px){
+  .nav{grid-template-columns:auto 1fr auto!important;mix-blend-mode:normal!important;background:linear-gradient(180deg,rgba(14,13,11,.85),rgba(14,13,11,0));padding:14px 18px!important}
+  .nav .l{display:none!important}
+  .nav{gap:8px!important}.nav b{font-size:17px!important;letter-spacing:.16em!important}
+  .nav .r .pill{min-height:36px;padding:0 11px;font-size:10px;letter-spacing:.1em}
+  .nav .r .pill:first-child{display:inline-flex!important;border-color:var(--bronze);color:var(--bronze)}
+  .nav .mbtn{display:inline-flex!important}
+  #lngBtn{display:none!important}
+  .nav>a,.nav>b{justify-self:center}
+}
+</style>
+<link rel="icon" type="image/webp" href="media/2022/05/184331132_516888396151912_53543103898069556_n-480.webp">
+<link rel="apple-touch-icon" href="media/2022/05/184331132_516888396151912_53543103898069556_n-480.webp">
+<script>
+/* photos live on this site (media/), as WebP in several widths; WordPress is only a fallback */
+window.PM = {
+  b: w => w <= 480 ? 480 : w <= 800 ? 800 : w <= 1200 ? 1200 : w <= 1800 ? 1800 : 'full',
+  url(p, w) { return 'media/' + p.replace(/\.[a-z]+$/i, '') + '-' + this.b(w) + '.webp'; },
+  set(p) { return [480, 800, 1200, 1800].map(w => this.url(p, w) + ' ' + w + 'w').join(', '); },
+  wp(p, w) { return 'https://pelvanarchitects.wordpress.com/wp-content/uploads/' + p + '?w=' + w; }
+};
+addEventListener('error', e => {
+  const i = e.target;
+  if (i && i.tagName === 'IMG' && i.dataset.wp && !i.dataset.fb) { i.dataset.fb = '1'; i.removeAttribute('srcset'); i.src = i.dataset.wp; }
+}, true);
+</script>
+</head>
+<body class="locked">
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menü">
+  <button class="btn x" type="button" id="mClose2" data-en="Close ✕">Kapat ✕</button>
+  <a href="projeler.html" data-en="Projects">Projeler</a><a href="#hasan-tunali" data-en="Ongoing">Devam eden</a><a href="hasan-tunali-apt.html" class="sale" data-en="Flats for sale">Satılık daireler</a><a href="#iletisim" data-en="Contact">İletişim</a>
+  <div class="row"><button class="btn" type="button" data-setlang="tr">Türkçe</button><button class="btn" type="button" data-setlang="en" lang="en">English</button></div>
+</div>
+
+<style>
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(14,13,11,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .9s,visibility .9s}
+.gate.off{opacity:0;visibility:hidden}
+.gate .box{text-align:center;padding:24px}
+.gate b{display:block;font:300 clamp(48px,9vw,110px)/1 var(--serif);letter-spacing:.14em;margin-bottom:18px}
+.gate .ch{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}.gate .btn{min-width:150px}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px max(4vw,20px);mix-blend-mode:difference;color:#fff}
+.nav .l{display:flex;gap:22px;align-items:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.nav b{font:300 22px var(--serif);letter-spacing:.3em}
+.nav .r{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.nav a{text-decoration:none}
+.nav .pill{border:1px solid #fff;border-radius:999px;min-height:34px;padding:0 16px;display:inline-flex;align-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:none;color:#fff;cursor:pointer}
+@media(max-width:700px){.nav .l a:not(:first-child){display:none}.nav .r .pill:first-child{display:none}}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="box">
+  <b id="gateT">PELVAN</b><span class="lbl">Dil seçin · Choose your language</span>
+  <div class="ch"><button class="btn solid" type="button" data-lang="tr">Türkçe</button><button class="btn" type="button" data-lang="en" lang="en">English</button></div>
+</div></div>
+<header class="nav">
+  <button class="pill mbtn" type="button" id="mOpen" aria-label="Menü" data-en="Menu">Menü</button><div class="l"><a href="projeler.html" data-en="Projects">Projeler</a><a href="#hasan-tunali" data-en="Ongoing">Devam eden</a><a href="#iletisim" data-en="Contact">İletişim</a></div>
+  <b>PELVAN</b>
+  <div class="r"><a class="pill" href="hasan-tunali-apt.html" data-en="Flats for sale">Satılık daireler</a><button class="pill" type="button" id="lngBtn" aria-label="Dil / Language">EN</button></div>
+</header>
+
+<style>
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.hero .hphoto{position:absolute;inset:-4% 0;overflow:hidden}.hero .hphoto img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.62);animation:kb 24s ease-out both}@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,13,11,.55),rgba(14,13,11,.15) 70%),linear-gradient(180deg,rgba(14,13,11,.6),rgba(14,13,11,0) 30%,rgba(14,13,11,.85))}
+.hero .mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.hero h1{font-size:clamp(76px,15vw,250px);letter-spacing:.06em;line-height:.8}
+.hero .sub{display:block;margin-bottom:22px}
+.hero .bot{position:absolute;left:0;right:0;bottom:4vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero .bot p{margin:0;max-width:380px;font-size:14px;color:rgba(233,225,210,.82)}
+</style>
+<section class="hero" id="top">
+  <figure class="hphoto" style="margin:0" id="heroHt"><img src="media/2025/04/night-view-1200.webp" srcset="media/2025/04/night-view-480.webp 480w, media/2025/04/night-view-800.webp 800w, media/2025/04/night-view-1200.webp 1200w, media/2025/04/night-view-1800.webp 1800w, media/2025/04/night-view-full.webp 2400w" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2025/04/night-view.png?w=1600" sizes="100vw" decoding="async" alt="Liminal Spa, gece görünüşü" fetchpriority="high"></figure>
+  <div class="veil"></div>
+  <div class="mid"><span class="lbl sub" data-en="Architecture · Construction · Built projects">Mimarlık · İnşaat · Uygulama projeleri</span><h1 class="split">PELVAN</h1></div>
+  <div class="bot wrap"><p data-en="A practice where architecture and civil engineering share one drawing board, from first idea to construction.">Mimarlık ve inşaat mühendisliğini aynı çizim masasında buluşturan bir pratik; ilk fikirden uygulamaya kadar.</p><span class="lbl" data-en="Scroll">Kaydırın</span></div>
+</section>
+
+<style>
+.concept{padding:clamp(120px,18vh,200px) 0}
+.concept .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.concept h2{grid-column:1/8;font-size:clamp(56px,8vw,132px)}
+.concept .c1{grid-column:9/13;padding-top:12px}
+.concept .c1 p{margin:0 0 16px;color:rgba(233,225,210,.82)}
+.concept .pics{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:70px;align-items:end}
+.concept .p1{grid-column:2/6;aspect-ratio:3/4}
+.concept .p2{grid-column:7/12;aspect-ratio:16/10}
+.concept .cap{display:block;margin-top:10px}
+@media(max-width:820px){.concept h2,.concept .c1{grid-column:1/13}.concept .p1{grid-column:1/8}.concept .p2{grid-column:3/13}}
+</style>
+
+
+<style>
+.quote{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:120px 0}
+.quote .edge{position:absolute;top:0;bottom:0;width:30vw}
+.quote .edge.l{left:-4vw}.quote .edge.r{right:-4vw}
+.quote .edge .ht{height:100%;opacity:.6}
+.quote blockquote{position:relative;margin:0 auto;max-width:880px;font:300 clamp(30px,3.8vw,58px)/1.12 var(--serif);text-transform:uppercase}
+.quote cite{display:block;margin-top:26px;font-style:normal}
+@media(max-width:700px){.quote .edge{width:22vw;opacity:.6}}
+</style>
+<section class="quote">
+  <div class="edge l" data-speed="-.2"><div class="ht keep"><div class="hti"><img src="media/2025/04/345-800.webp" data-psrc="2025/04/345.jpg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2025/04/345.jpg?w=1200" alt="" loading="lazy"></div><i class="tint"></i><i class="lift"></i></div></div>
+  <div class="edge r" data-speed=".2"><div class="ht keep"><div class="hti"><img src="media/2024/05/composidted-rend-5-edited-800.webp" data-psrc="2024/05/composidted-rend-5-edited.jpg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/05/composidted-rend-5-edited.jpg?w=1200" alt="" loading="lazy"></div><i class="tint"></i><i class="lift"></i></div></div>
+  <div class="wrap"><blockquote class="split" data-en="“Architecture is a narrative written in light, silence and material.”">“Mimari, ışığın ve sessizliğin malzemeyle yazdığı bir anlatıdır.”</blockquote><cite class="lbl">Alihan Pelvan</cite></div>
+</section>
+
+<style>
+.big{padding:6vh 0 14vh;overflow:hidden}
+.big .row{white-space:nowrap;font:300 clamp(80px,13vw,220px)/.9 var(--serif);text-transform:uppercase;will-change:transform}
+.big .row em{font-style:italic;color:var(--bronze)}
+.big .row.o{color:transparent;-webkit-text-stroke:1px rgba(233,225,210,.5)}
+</style>
+<section class="big" aria-hidden="true">
+  <div class="row" data-x="-18" data-en="Light, <em>material</em> and structure">Işık, <em>malzeme</em> ve strüktür</div>
+  <div class="row o" data-x="14" data-en="From narrative to construction">Anlatıdan uygulamaya</div>
+</section>
+
+<style>
+.nums{padding:0 0 clamp(120px,16vh,190px)}
+.nums .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.nums .big1{grid-column:1/6}
+.nums .big1 b{display:block;font:300 clamp(140px,22vw,340px)/.8 var(--serif);color:var(--paper)}
+.nums .big1 p{max-width:340px;color:rgba(233,225,210,.78)}
+.nums .col{grid-column:7/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.nums .a{grid-column:1/4;aspect-ratio:3/4}
+.nums .b{grid-column:4/7;aspect-ratio:1;margin-top:80px}
+.nums .c{grid-column:2/6;aspect-ratio:16/9}
+.nums .row3{grid-column:1/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:70px;border-top:1px solid rgba(233,225,210,.2);padding-top:22px}
+.nums .row3 b{display:block;font:300 clamp(48px,5vw,80px)/1 var(--serif);color:var(--bronze)}
+@media(max-width:820px){.nums .big1,.nums .col{grid-column:1/13}.nums .row3{grid-template-columns:1fr}}
+</style>
+<section class="nums wrap" id="isler">
+  <div class="g">
+    <div class="big1"><span class="lbl" data-en="Projects in the archive">Arşivdeki proje</span><b data-count="26">26</b><p class="fade" data-en="An archive of housing, competitions and research, each carried from design to visualisation by the same hand.">Konut, yarışma ve araştırma çalışmalarından oluşan bir arşiv; her biri tasarımdan görselleştirmeye aynı elden çıktı.</p></div>
+    <div class="col">
+      <div class="a ht" data-speed="-.1"><div class="hti"><img src="media/2024/05/rend-4-800.webp" data-psrc="2024/05/rend-4.png" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/05/rend-4.png?w=1200" alt="" loading="lazy"></div><i class="tint"></i><i class="lift"></i></div>
+      <div class="b ht" data-speed=".12"><div class="hti"><img src="media/2024/01/img_0016-800.webp" data-psrc="2024/01/img_0016.jpeg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/01/img_0016.jpeg?w=1200" alt="" loading="lazy"></div><i class="tint"></i><i class="lift"></i></div>
+      <div class="c ht" data-speed="-.05"><div class="hti"><img src="media/2025/07/flypeng_httpss.mj_.runbd6mqyckwjc_stone_building_ruins_partially_48cc3e7b-345f-4480-9fc3-af13ddaa5f3c-1-800.webp" data-psrc="2025/07/flypeng_httpss.mj_.runbd6mqyckwjc_stone_building_ruins_partially_48cc3e7b-345f-4480-9fc3-af13ddaa5f3c-1.png" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2025/07/flypeng_httpss.mj_.runbd6mqyckwjc_stone_building_ruins_partially_48cc3e7b-345f-4480-9fc3-af13ddaa5f3c-1.png?w=1200" alt="" loading="lazy"></div><i class="tint"></i><i class="lift"></i></div>
+    </div>
+    <div class="row3">
+      <div><b data-count="3">3</b><span class="lbl" data-en="Countries studied &amp; worked in">Eğitim ve çalışılan ülke</span></div>
+      <div><b data-count="2">2</b><span class="lbl" data-en="Disciplines: architecture &amp; engineering">Disiplin: mimarlık ve mühendislik</span></div>
+      <div><b><span data-count="4">4</span>.</b><span class="lbl" data-en="Place, Rawicz urban competition">Sıra, Rawicz kentsel yarışması</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{position:relative;background:var(--paper);color:var(--night);min-height:120vh;padding:clamp(120px,18vh,220px) 0;overflow:hidden}
+.why .birds{position:absolute;inset:0;pointer-events:none}
+.why .birds svg{position:absolute;width:56px;height:24px}
+.why h2{position:relative;text-align:center;font-size:clamp(52px,8vw,128px)}
+.why .lbl{color:rgba(14,13,11,.55);display:block;text-align:center;margin-bottom:22px}
+.why .cols{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:90px}
+.why .cols b{display:block;font:300 15px var(--serif);color:var(--brick);margin-bottom:8px;letter-spacing:.1em}
+.why .cols h3{font-size:30px;margin-bottom:12px}
+.why .cols p{margin:0;color:rgba(14,13,11,.75)}
+@media(max-width:820px){.why .cols{grid-template-columns:1fr}}
+</style>
+<section class="why">
+  <div class="birds" id="birds" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="lbl" data-en="Approach">Yaklaşım</span>
+    <h2 class="split" data-en="Design, structure and narrative">Tasarım, strüktür ve anlatı</h2>
+    <div class="cols">
+      <div class="fade"><b>I</b><h3 data-en="Visual storytelling">Görsel anlatı</h3><p data-en="Each project is composed as a narrative, in which light, material and movement become its language.">Her proje bir anlatı olarak kurgulanır; ışık, malzeme ve hareket bu anlatının dili olur.</p></div>
+      <div class="fade"><b>II</b><h3 data-en="Engineering">Mühendislik</h3><p data-en="A grounding in civil engineering secures the buildability of every decision, from the structural system to the construction detail.">İnşaat mühendisliği formasyonu, taşıyıcı sistemden uygulama detayına kadar her kararın yapılabilirliğini güvence altına alır.</p></div>
+      <div class="fade"><b>III</b><h3 data-en="Construction">Uygulama</h3><p data-en="Design is completed on site: project, material selection and construction are carried through by one practice.">Tasarım şantiyede tamamlanır: proje, malzeme seçimi ve yapım süreci tek bir elden yürütülür.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.inter{background:var(--paper);color:var(--night);padding:0 0 clamp(120px,16vh,200px)}
+.inter .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:start}
+.inter figure{margin:0}
+.inter .i1{grid-column:1/6;aspect-ratio:4/5}
+.inter .i2{grid-column:7/10;aspect-ratio:3/4;margin-top:22vh}
+.inter .i3{grid-column:10/13;aspect-ratio:9/14;margin-top:6vh}
+.inter .i4{grid-column:3/8;aspect-ratio:16/10;margin-top:-6vh}
+.inter .t{grid-column:9/13;align-self:end}
+.inter .t h3{font-size:clamp(36px,3.6vw,56px);margin-bottom:14px}
+.inter .t p{color:rgba(14,13,11,.75)}
+.inter .lbl{color:rgba(14,13,11,.55)}
+.inter img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.inter .i1{grid-column:1/9}.inter .i2{grid-column:5/13;margin-top:4vh}.inter .i3{grid-column:1/7;margin-top:4vh}.inter .i4{grid-column:1/13;margin-top:4vh}.inter .t{grid-column:1/13}}
+</style>
+<section class="inter">
+  <div class="wrap g">
+    <figure class="i1" data-speed="-.06"><img src="media/2024/05/img_2768-800.webp" data-psrc="2024/05/img_2768.jpg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/05/img_2768.jpg?w=1200" alt="Misafirhane iç mekân görselleştirmesi" loading="lazy"></figure>
+    <figure class="i2" data-speed=".14"><img src="media/2023/05/1-2-1-800.webp" data-psrc="2023/05/1-2-1.jpg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2023/05/1-2-1.jpg?w=1200" alt="Regency Harbor Club iç mekân" loading="lazy"></figure>
+    <figure class="i3" data-speed="-.18"><img src="media/2024/05/rend-closeup-800.webp" data-psrc="2024/05/rend-closeup.jpg" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/05/rend-closeup.jpg?w=1200" alt="Misafirhane tezi, detay" loading="lazy"></figure>
+    <figure class="i4" data-speed=".08"><img src="media/2024/06/italian_renders_gv004_-camera_0000-800.webp" data-psrc="2024/06/italian_renders_gv004_-camera_0000.png" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/06/italian_renders_gv004_-camera_0000.png?w=1200" alt="İtalyan restoranı" loading="lazy"></figure>
+    <div class="t fade"><span class="lbl" data-en="Interiors">İç mekânlar</span><h3 data-en="Rooms composed of light, texture and proportion">Işık, doku ve oranla kurulan odalar</h3><p data-en="Restaurants, clubs, residences and spas. Each interior is approached through the relationship between material and light.">Restoranlar, kulüpler, konutlar ve spalar. Her iç mekân, malzemenin ışıkla kurduğu ilişki üzerinden ele alınır.</p></div>
+  </div>
+</section>
+
+<style>
+.htapt{position:relative;background:var(--night);padding:clamp(120px,16vh,200px) 0}
+.htapt .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.htapt .ttl{grid-column:1/8}
+.htapt .ttl h2{font-size:clamp(56px,8vw,130px)}
+.htapt .ttl p{max-width:460px;color:rgba(233,225,210,.8);margin:22px 0 30px}
+.htapt .m2{grid-column:9/13;text-align:right}
+.htapt .m2 b{display:block;position:relative;z-index:1;pointer-events:none;font:300 clamp(120px,15vw,240px)/.85 var(--serif);color:var(--bronze)}
+.htapt .tabs{position:relative;z-index:2;display:flex;gap:8px;justify-content:flex-end;margin-bottom:34px}
+.htapt .tabs button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(233,225,210,.4);background:transparent;color:var(--paper);font:500 12px var(--sans);letter-spacing:.14em;cursor:pointer}
+.htapt .tabs button[aria-pressed=true]{background:var(--paper);color:var(--night)}
+.htapt dl{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin:24px 0 0;font-size:14px;border-top:1px solid rgba(233,225,210,.2);padding-top:16px;text-align:left}
+.htapt dt{color:var(--dim)}.htapt dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.htapt .elev{grid-column:1/13;margin-top:80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.htapt .rend{grid-column:1/8;margin:0;aspect-ratio:1448/1086;overflow:hidden}.htapt .rend img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:grayscale(.6) brightness(.85);transition:filter .6s ease}.htapt .rend:hover img{filter:none}@media (hover:none){.htapt .rend img{filter:grayscale(.35) brightness(.92)}}
+.htapt .steps{grid-column:9/13;display:grid;gap:14px}
+.htapt .steps div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(233,225,210,.18);padding-bottom:12px}
+.htapt .steps b{font:300 26px var(--serif)}
+.htapt .steps .on b{color:var(--bronze)}
+@media(max-width:820px){.htapt .ttl,.htapt .m2,.htapt .rend,.htapt .steps{grid-column:1/13;text-align:left}.htapt .tabs{justify-content:flex-start}}
+</style>
+<section class="htapt" id="hasan-tunali">
+  <div class="wrap g">
+    <div class="ttl">
+      <span class="lbl" data-en="Built project · now selling · Halebak Sokak, Lüleburgaz">Uygulama projesi · satışta · Halebak Sokak, Lüleburgaz</span>
+      <h2 class="split" data-en="Hasan Tunalı Apt.">Hasan Tunalı Apt.</h2>
+      <p class="fade" data-en="A five storey residential building of fourteen flats on 1748 Ada, 4 Parsel, in dark red brick with anthracite detailing. Every flat can be explored in the interactive 3D model.">1748 Ada, 4 Parsel üzerinde, koyu kırmızı tuğla ve antrasit detaylarla tasarlanan beş katlı, on dört daireli konut yapısı. Tüm daireler etkileşimli 3B model üzerinden incelenebilir.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="hasan-tunali-apt.html" data-en="Explore the 3D model">3B modeli inceleyin</a><a class="btn" href="hasan-tunali-apt.html#daireler" data-en="The flats">Daireler</a></div>
+    </div>
+    <div class="m2">
+      <div class="tabs" id="tabs"><button type="button" data-t="0" aria-pressed="true">1+1</button><button type="button" data-t="1" aria-pressed="false">2+1</button></div>
+      <b id="m2n">39</b><span class="lbl" data-en="m² net rooms">m² net oda</span>
+      <dl id="m2l"></dl>
+    </div>
+    <div class="elev">
+      <figure class="rend" data-speed="-.06"><img src="img/hasan-tunali-apt.jpg" alt="Hasan Tunalı Apt., Halebak Sokak cephe görseli" loading="lazy"></figure>
+      <div class="steps">
+        <div class="on"><b data-en="Design">Proje</b><span class="lbl" data-en="Complete">Tamamlandı</span></div>
+        <div class="on"><b data-en="Construction">İnşaat</b><span class="lbl" data-en="Under way">Sürüyor</span></div>
+        <div><b data-en="Handover">Teslim</b><span class="lbl" data-en="Ask for the date">Tarih için bilgi alın</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{border-top:1px solid rgba(233,225,210,.2);border-bottom:1px solid rgba(233,225,210,.2);overflow:hidden;padding:14px 0;background:var(--night)}
+.mq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:300 clamp(22px,2.4vw,34px) var(--serif);text-transform:uppercase;letter-spacing:.06em;padding-right:40px;white-space:nowrap}
+.mq span i{font-style:normal;color:var(--bronze);padding:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div class="tr" id="mqTr"></div></div>
+
+<style>
+.loc{padding:clamp(110px,15vh,180px) 0}
+.loc .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.loc svg{grid-column:1/8;width:100%;height:auto}
+.loc .t{grid-column:9/13}
+.loc h2{font-size:clamp(44px,5.4vw,84px);margin:12px 0 18px}
+.loc p{color:rgba(233,225,210,.78)}
+@media(max-width:820px){.loc svg,.loc .t{grid-column:1/13}}
+</style>
+<section class="loc wrap">
+  <div class="g">
+    <svg id="mapSvg" viewBox="0 0 700 460" role="img" aria-label="Şematik konum çizimi: Halebak Sokak, Lüleburgaz"></svg>
+    <div class="t fade"><span class="lbl" data-en="Location">Konum</span><h2 data-en="Halebak Sokak, Lüleburgaz">Halebak Sokak, Lüleburgaz</h2><p data-en="Parcel 1748 Ada, 4 Parsel. The drawing is schematic; please get in touch for the exact location and a site visit.">Parsel: 1748 Ada, 4 Parsel. Çizim şematiktir; tam konum ve şantiye ziyareti için iletişime geçin.</p><a class="btn" href="#iletisim" data-en="Arrange a visit">Ziyaret ayarlayın</a></div>
+  </div>
+</section>
+
+<style>
+.works{padding:0 0 clamp(110px,15vh,180px)}
+.works .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.works h2{font-size:clamp(52px,7vw,116px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(233,225,210,.35);background:transparent;color:var(--paper);font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--paper);color:var(--night)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}
+.card{text-decoration:none;display:block}
+.card .im{aspect-ratio:4/5;overflow:hidden;background:#1a1814}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.6) brightness(.85)}
+.card:hover img{transform:scale(1.05);filter:none}
+.card h4{margin:14px 0 4px;font:300 26px/1.05 var(--serif);text-transform:uppercase}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="works wrap" id="galeri">
+  <div class="hd"><div><span class="lbl" data-en="Project gallery">Proje galerisi</span><h2 class="split" data-en="Selected work">Seçili işler</h2></div><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+  <div style="margin-top:44px;text-align:center"><a class="btn solid" href="projeler.html" data-en="All projects and descriptions →">Tüm projeler ve açıklamaları →</a></div>
+</section>
+
+<style>
+.foot{position:relative;background:var(--night);overflow:hidden;padding-top:clamp(100px,14vh,160px)}
+.foot .t{position:relative;z-index:1;text-align:center}
+.foot h2{font-size:clamp(72px,13vw,220px)}
+.foot .mail{font:300 clamp(22px,2.6vw,36px) var(--serif);margin:20px 0 28px}
+.foot .ln{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.foot .fphoto{margin:80px 0 0}.foot .fphoto img{width:100%;height:auto;display:block}
+.foot .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px max(4vw,20px);border-top:1px solid rgba(233,225,210,.2)}
+</style>
+<style>
+.about{padding:clamp(110px,16vh,180px) max(4vw,20px) clamp(40px,6vh,70px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;border-top:1px solid rgba(233,225,210,.14)}
+.about h2{grid-column:1/6;font-size:clamp(40px,5vw,76px);letter-spacing:.04em}
+.about .tx{grid-column:7/12}
+.about p{margin:14px 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.65;font-weight:300;color:rgba(233,225,210,.86)}
+.about p.last{color:var(--bronze)}
+@media(max-width:820px){.about h2,.about .tx{grid-column:1/13}}
+</style>
+<section class="about" id="hakkimda">
+  <h2 class="split" data-en="Alihan Pelvan">Alihan Pelvan</h2>
+  <div class="tx">
+    <span class="lbl" data-en="About">Hakkında</span>
+    <p class="fade" data-en="He studied architecture and civil engineering side by side in Poznań and finished his master’s at Oxford Brookes, working in Poland, Portugal and England along the way.">Mimarlık ve inşaat mühendisliğini Poznań’da yan yana okudu, yüksek lisansını Oxford Brookes’ta tamamladı. Arada Polonya, Portekiz ve İngiltere’de çalıştı.</p>
+    <p class="fade" data-en="These days he is mostly in Lüleburgaz, on the sites of the buildings he draws, keeping the distance between the drawing and the building short.">Bugünlerde çoğunlukla Lüleburgaz’da, çizdiği binaların şantiyesinde. Çizim ile yapı arasındaki mesafeyi kısa tutmayı seviyor.</p>
+    <p class="fade last" data-en="For a new project, a collaboration or simply a conversation, write.">Yeni bir proje, bir iş birliği ya da yalnızca bir sohbet için yazmanız yeterli.</p>
+  </div>
+</section>
+<footer class="foot" id="iletisim">
+  <div class="t wrap"><span class="lbl" data-en="Projects, collaborations and sales">Projeler, iş birlikleri ve satış</span><h2 class="split" data-en="Let’s talk">Konuşalım</h2><p class="mail">pelvanalihan@gmail.com</p>
+    <div class="ln"><a class="btn solid" href="mailto:pelvanalihan@gmail.com" data-en="Email">E-posta</a><a class="btn" href="https://www.instagram.com/pelvanarchitects/">Instagram</a><a class="btn" href="https://www.linkedin.com/in/alihanpelvan/">LinkedIn</a></div></div>
+  <figure class="fphoto"><img src="media/2024/06/banner_gv002_-camera_0001-800.webp" data-psrc="2024/06/banner_gv002_-camera_0001.png" data-wp="https://pelvanarchitects.wordpress.com/wp-content/uploads/2024/06/banner_gv002_-camera_0001.png?w=1200" alt="Lisans bitirme projesi, misafirhane cephesi" width="10000" height="2000" loading="lazy"></figure>
+  <div class="bar lbl"><span>© Pelvan Architects</span><a href="#top" data-en="Back to top">Başa dön</a></div>
+</footer>
+<script>
+/* every static picture: this site's own WebP files, sized to the box it sits in */
+(() => {
+  const BASE = 'https://pelvanarchitects.wordpress.com/wp-content/uploads/';
+  document.querySelectorAll('img[data-psrc]').forEach(img => {
+    const p = img.dataset.psrc;
+    const box = Math.round(img.getBoundingClientRect().width || img.parentElement.getBoundingClientRect().width || innerWidth);
+    img.decoding = 'async';
+    img.sizes = Math.max(box, 200) + 'px';
+    img.srcset = PM.set(p);
+  });
+})();
+</script>
+
+
+<script>
+{
+const U = (p, w) => PM.url(p, w);
+const RS = (p) => PM.set(p);
+const P = 'https://pelvanarchitects.wordpress.com/portfolio/';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L = 'tr';
+const t = (tr, en) => L === 'en' ? en : tr;
+
+const CATS = [['all','Tümü','All'],['built','Uygulama','Built'],['proj','Projeler','Projects'],['comp','Yarışmalar','Competitions'],['int','İç mekân','Interiors'],['spec','Araştırma','Research'],['acad','Akademik','Academic']];
+const WORKS = [
+  ['Hasan Tunalı Apt.','Hasan Tunalı Apt.','built','LOCAL','hasan-tunali'],
+  ['Lisans Tezi: Misafirhane','Bachelor’s Thesis: Guesthouse','acad','2024/05/rend-closeup.jpg','guesthouse'],
+  ['GlassWater Pavyonu','GlassWater Pavilion','comp','2025/04/345.jpg','glasswater'],
+  ['Çalışma Alanı','Workspace Design','comp','2024/05/rend-v22.png','workspace'],
+  ['Casa Bellator','Casa Bellator','proj','2024/01/img_0016.jpeg','casa-bellator'],
+  ['Liminal Spa','Liminal Spa','acad','2025/04/morning-view.png','liminal-spa'],
+  ['Anaokulu, Poznań','Kindergarten, Poznań','acad','2022/05/maquette-sketched.png','kindergarten'],
+  ['Regency Harbor Club','Regency Harbor Club','int','2023/05/1-2-1.jpg','regency'],
+  ['İtalyan Restoranı','Italian Restaurant','comp','2024/06/italian_renders_gv005_-camera_0000.png','italian-restaurant'],
+  ['Rawicz Pazar Yeri','Rawicz Market Place','comp','2023/05/pelvan_alihan_urban_panels-1.png','rawicz'],
+  ['Yüksek Lisans Tezi','Master’s Thesis','acad','2025/08/u6995494224_remove_-ar_32_-v_7_aaf3b578-1990-4439-bb3a-7c48b00bdbff.png','masters-thesis'],
+  ['Pleszew Şehir Merkezi','Pleszew City Centre','comp','2023/06/pleszew-panel-1.jpg','pleszew']
+];
+const FLAT = [
+  { n:39, rooms:[['Salon + mutfak','Living + kitchen',21.74],['Yatak odası','Bedroom',9.41],['Banyo','Bathroom',4.20],['Balkon','Balcony',3.51]] },
+  { n:66, rooms:[['Salon + mutfak','Living + kitchen',23.22],['Yatak odası 1','Bedroom 1',14.41],['Yatak odası 2','Bedroom 2',9.15],['Antre','Entrance hall',3.44],['Banyolar','Bathrooms',7.16],['Teras','Terrace',8.83]] }
+];
+const MQ = [['Mimarlık','Architecture'],['İnşaat','Construction'],['Uygulama projeleri','Built projects'],['İç mekân','Interiors'],['Yarışmalar','Competitions'],['Görsel anlatı','Visual storytelling']];
+
+let cat = 'all', flatT = 0;
+function drawGrid() {
+  document.getElementById('filters').innerHTML = CATS.map(c => `<button type="button" data-c="${c[0]}" aria-pressed="${c[0] === cat}">${esc(t(c[1], c[2]))}</button>`).join('');
+  document.getElementById('grid').innerHTML = WORKS.filter(w => cat === 'all' || w[2] === cat).map((w, i) => {
+    const c = CATS.find(x => x[0] === w[2]);
+    return `<a class="card" href="${w[4] === 'hasan-tunali' ? 'hasan-tunali-apt.html' : 'projeler.html#' + esc(w[4])}"${w[4] === 'hasan-tunali' ? '' : ` data-p="${esc(w[4])}"`}><div class="im"><img${w[3] === 'LOCAL' ? ' style="object-position:60% 50%"' : ''} src="${w[3] === 'LOCAL' ? 'img/hasan-tunali-apt-900.jpg' : U(w[3], 640)}"${w[3] === 'LOCAL' ? '' : ` data-wp="${PM.wp(w[3], 800)}" srcset="${RS(w[3])}" sizes="(max-width:560px) 92vw, (max-width:900px) 46vw, 30vw"`} decoding="async" alt="${esc(t(w[0], w[1]))}" loading="lazy"></div><h4>${esc(t(w[0], w[1]))}</h4><span class="lbl">${String(i + 1).padStart(2, '0')} · ${esc(t(c[1], c[2]))}</span></a>`;
+  }).join('');
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+document.getElementById('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; drawGrid(); } });
+function drawFlat() {
+  const f = FLAT[flatT];
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.t === flatT)));
+  document.getElementById('m2n').textContent = f.n;
+  document.getElementById('m2l').innerHTML = f.rooms.map(r => `<dt>${esc(t(r[0], r[1]))}</dt><dd>${(L === 'en' ? r[2].toFixed(2) : r[2].toFixed(2).replace('.', ','))} m²</dd>`).join('');
+}
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { flatT = +b.dataset.t; drawFlat(); } });
+function drawMq() { const s = MQ.map(m => `<span>${esc(t(m[0], m[1]))}<i>✦</i></span>`).join(''); document.getElementById('mqTr').innerHTML = s + s; }
+
+// schematic location: hatched blocks, one marked parcel, not a real street map
+(function () {
+  const s = document.getElementById('mapSvg'); let h = '<rect width="700" height="460" fill="#0e0d0b"/>';
+  const blocks = [[40,40,180,120],[240,30,170,140],[450,50,210,110],[40,200,150,190],[230,215,190,90],[230,330,190,100],[460,200,200,230]];
+  blocks.forEach(([x, y, w, hh], i) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="#e9e1d2" stroke-opacity=".35"/>`; for (let k = x + 8; k < x + w; k += 9) h += `<line x1="${k}" y1="${y + 4}" x2="${k}" y2="${y + hh - 4}" stroke="#a88a5c" stroke-opacity="${i === 4 ? .9 : .18}"/>`; });
+  h += '<circle cx="325" cy="260" r="10" fill="#a88a5c"/><circle cx="325" cy="260" r="26" fill="none" stroke="#a88a5c" stroke-opacity=".6"/><circle cx="325" cy="260" r="46" fill="none" stroke="#a88a5c" stroke-opacity=".25"/>';
+  h += '<text x="360" y="236" font-family="Outfit,sans-serif" font-size="12" letter-spacing="2" fill="#e9e1d2">HALEBAK SK.</text><text x="360" y="254" font-family="Outfit,sans-serif" font-size="11" letter-spacing="2" fill="#a88a5c">1748 ADA · 4 PARSEL</text>';
+  s.innerHTML = h;
+})();
+// birds crossing the parchment
+(function () {
+  const b = document.getElementById('birds'); let h = '';
+  for (let i = 0; i < 9; i++) h += `<svg viewBox="0 0 56 24" style="left:${8 + i * 9 + (i % 2) * 4}%;top:${12 + (i * 37) % 60}%" data-bird="${i}"><path d="M2 14 Q14 2 28 13 Q42 2 54 14 Q42 8 28 18 Q14 8 2 14Z" fill="#0e0d0b" opacity="${.55 + (i % 3) * .15}"/></svg>`;
+  b.innerHTML = h;
+})();
+
+// words wrap for the line-by-line reveal
+function split() {
+  document.querySelectorAll('.split').forEach(el => {
+    if (!el.dataset.en && !el.dataset.raw) el.dataset.raw = el.innerHTML;
+    const html = el.dataset.en ? (L === 'en' ? el.dataset.en : el.dataset.tr) : el.dataset.raw;
+    el.innerHTML = html.split(/(\s+|<em>.*?<\/em>)/).filter(Boolean).map(p => /^\s+$/.test(p) ? p : `<span class="w"><span>${p}</span></span>`).join('');
+  });
+}
+
+// language
+const i18n = [...document.querySelectorAll('[data-en]')];
+i18n.forEach(el => el.dataset.tr = el.innerHTML);
+function setLang(l) {
+  L = l === 'en' ? 'en' : 'tr';
+  document.documentElement.lang = L;
+  document.title = 'Pelvan · Yapı & Mimarlık';
+  i18n.forEach(el => el.innerHTML = L === 'en' ? el.dataset.en : el.dataset.tr);
+  document.getElementById('lngBtn').textContent = L === 'en' ? 'TR' : 'EN';
+  try { localStorage.setItem('pelvan-lang', L); } catch (e) {}
+  split(); drawGrid(); drawFlat(); drawMq();
+  if (window.gsap) animate();
+}
+
+// motion: smooth scroll + scroll-linked reveals, all on transform/opacity only
+let ctx = null, lenis = null;
+function animate() {
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (ctx) ctx.revert();
+  ctx = gsap.context(() => {
+    gsap.from('.hero h1 .w>span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .06, delay: .2 });
+    gsap.to('#heroHt', { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.utils.toArray('.split').forEach(el => { if (el.closest('.hero')) return;
+      gsap.from(el.querySelectorAll('.w>span'), { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: el, start: 'top 85%' } }); });
+    gsap.utils.toArray('.fade').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+    gsap.utils.toArray('[data-speed]').forEach(el => gsap.to(el, { yPercent: () => -parseFloat(el.dataset.speed) * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    gsap.utils.toArray('.ht .real').forEach(img => gsap.to(img, { opacity: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top 105%', end: 'top 60%', scrub: true } }));
+    gsap.utils.toArray('.big .row').forEach(r => gsap.fromTo(r, { xPercent: 0 }, { xPercent: parseFloat(r.dataset.x), ease: 'none', scrollTrigger: { trigger: '.big', start: 'top bottom', end: 'bottom top', scrub: true } }));
+    gsap.utils.toArray('[data-bird]').forEach((b, i) => gsap.fromTo(b, { x: -200 - i * 40, y: 0 }, { x: innerWidth * (.5 + (i % 3) * .2), y: -120 - i * 10, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: true } }));
+    gsap.from('.inter figure', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.inter', start: 'top 75%' } });
+    gsap.from('.htapt .rend', { clipPath: 'inset(0 0 100% 0)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.htapt .rend', start: 'top 80%' } });
+    gsap.utils.toArray('[data-count]').forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.dataset.count, duration: 1.6, ease: 'power2.out', onUpdate: () => c.textContent = Math.round(o.v), scrollTrigger: { trigger: c, start: 'top 90%' } }); });
+  });
+  ScrollTrigger.refresh();
+}
+
+const gate = document.getElementById('gate');
+let seen = false; try { seen = localStorage.getItem('pelvan-gate') === '1'; } catch (e) {}
+const openSite = l => { setLang(l); gate.classList.add('off'); document.body.classList.remove('locked'); try { localStorage.setItem('pelvan-gate', '1'); } catch (e) {} if (lenis) lenis.start(); };
+gate.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) openSite(b.dataset.lang); });
+document.getElementById('lngBtn').addEventListener('click', () => setLang(L === 'en' ? 'tr' : 'en'));
+
+let start = 'tr'; try { start = localStorage.getItem('pelvan-lang') || 'tr'; } catch (e) {}
+setLang(start);
+if (seen) openSite(start);
+
+addEventListener('load', () => {
+  if (!reduce && window.Lenis && window.gsap) {
+    lenis = new Lenis({ lerp: .085, smoothWheel: true }); window.__lenis = lenis;
+    if (!seen && !gate.classList.contains('off')) lenis.stop();
+    lenis.on('scroll', () => window.ScrollTrigger && ScrollTrigger.update());
+    gsap.ticker.add(time => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: 0 }); } }));
+  }
+  animate();
+});
+}
+</script>
+<style>
+.pv{position:fixed;inset:0;z-index:90;background:var(--night);transform:translateY(100%);transition:transform .9s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.pv.open{transform:none;visibility:visible}
+.pv iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Proje"></div>
+<script>
+{
+const pv = document.getElementById('pv');
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.card[data-p]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  pv.innerHTML = `<iframe title="Proje" src="projeler.html?embed=1#${encodeURIComponent(a.dataset.p)}"></iframe>`;
+  requestAnimationFrame(() => pv.classList.add('open'));
+  document.body.style.overflow = 'hidden'; if (window.__lenis) window.__lenis.stop();
+});
+addEventListener('message', e => {
+  if (e.origin !== location.origin || e.data !== 'pelvan-close') return;
+  pv.classList.remove('open'); document.body.style.overflow = ''; if (window.__lenis) window.__lenis.start();
+  setTimeout(() => { if (!pv.classList.contains('open')) pv.innerHTML = ''; }, 950);
+});
+}
+</script>
+
+<script>
+{
+const m = document.getElementById('mmenu');
+const tog = o => { m.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; };
+document.getElementById('mOpen').addEventListener('click', () => tog(true));
+document.getElementById('mClose2').addEventListener('click', () => tog(false));
+m.addEventListener('click', e => {
+  if (e.target.closest('a')) tog(false);
+  const b = e.target.closest('[data-setlang]'); if (b) { const cur = document.documentElement.lang; if (cur !== b.dataset.setlang) document.getElementById('lngBtn').click(); tog(false); }
+});
+}
+</script>
+</body>
+</html>
