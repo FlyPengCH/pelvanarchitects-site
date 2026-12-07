@@ -1,0 +1,31 @@
+name: Site and photos
+on:
+  push:
+    paths: ["site.zip", "photos.txt", "tools/**", ".github/workflows/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site files
+        run: |
+          if [ -f site.zip ]; then unzip -o -q site.zip -d . && git rm -q site.zip; fi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Copy and optimise photos
+        run: |
+          pip install -q pillow
+          python tools/photos.py
+      - name: Commit
+        run: |
+          git config user.name "pelvan-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Site files and optimised photos"
+          git push
